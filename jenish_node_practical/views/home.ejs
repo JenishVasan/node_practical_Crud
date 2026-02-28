@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <header>
+        <form action="/userEntries" method="post" enctype="multipart/form-data">
+            <label for="name">Name :</label>
+            <input type="text" name="name">
+
+            <label for="email">Email :</label>
+            <input type="email" name="email">
+            
+            <label for="phoneNo">Phone No :</label>
+            <input type="number" name="phoneNo">
+
+            <input type="file" name="avatar" />
+            <button type="submit">submit</button>
+        </form>
+    </header>
+    <section>
+        <div class="row">
+            <% <%= entryData %>.forEach(e =>{ %>
+                <div class="entryData">
+                    <div class="col-2 ">
+                            <%= e.name %>
+                    </div>
+                    <div class="col-2 ">
+                            <%= e.email %>
+                    </div>
+                    <div class="col-2 ">
+                            <%= e.phoneNo %>
+                    </div>
+                </div>
+           <% })> %>
+        </div>
+    </section>
+</body>
+
+</html>
